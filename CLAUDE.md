@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Chess clock for two players sharing one phone. Vite + TypeScript, no runtime dependencies. Static site, meant for https://ura.staric.net.
+Chess clock for two players sharing one phone. Vite + TypeScript, no runtime dependencies. Static site, hosted at https://ura.staric.net.
 
 ## Commands
 
@@ -18,4 +18,4 @@ Chess clock for two players sharing one phone. Vite + TypeScript, no runtime dep
 - `src/awake.ts` keeps the screen on while a game runs (needs HTTPS). `src/sfx.ts`: synthesised sounds. `src/i18n.ts`: all text, Slovene and English.
 - Offline: `src/sw.js`, completed by a plugin in `vite.config.ts` into `dist/sw.js` with the list of built files. A new build waits in its own cache, and `src/update.ts` offers a reload, never during a game. Do not add `skipWaiting()` on install. Registered only in a build.
 
-**Deploy:** `.github/workflows/deploy.yml` tests, builds and publishes `dist/` to GitHub Pages on every push to `main`. Keep every URL relative (`base: './'`).
+**Deploy:** `.github/workflows/deploy.yml` tests, builds and publishes `dist/` to GitHub Pages on every push to `main`. Keep every URL relative (`base: './'`). DNS is on Cloudflare: an unproxied CNAME `ura` → `astaric.github.io`.
