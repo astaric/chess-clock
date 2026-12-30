@@ -30,6 +30,6 @@ self.addEventListener('fetch', (event) => {
 // Everything comes from the one cache, so a page never mixes files of two builds.
 async function respond(request) {
   const cache = await caches.open(CACHE);
-  const key = request.mode === 'navigate' ? 'index.html' : request;
+  const key = request.mode === 'navigate' ? './' : request;
   return (await cache.match(key, { ignoreSearch: true, ignoreVary: true })) ?? fetch(request);
 }
