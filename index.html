@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="A chess clock for your phone. / Šahovska ura za telefon." />
+    <meta name="theme-color" content="#17191c" />
+    <meta name="color-scheme" content="dark" />
+    <style>html { background: #17191c; }</style>
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Chess clock" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+    <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+    <title>Chess clock</title>
+  </head>
+  <body>
+    <main id="clock">
+      <button class="half" type="button"><span class="face"><span class="time"></span><span class="note"></span></span></button>
+      <div id="bar">
+        <button id="new" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4.6 10a8 8 0 1 1-.4 4.5" /></svg></button>
+        <button id="pause" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="pause-icon" /></svg></button>
+        <button id="gear" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9M16 4.5v5M8 14.5v5" /></svg></button>
+      </div>
+      <button class="half" type="button"><span class="face"><span class="time"></span><span class="note"></span></span></button>
+    </main>
+    <button id="update" type="button" hidden></button>
+
+    <dialog id="menu">
+      <form method="dialog">
+        <fieldset>
+          <legend data-t="control"></legend>
+          <div id="presets"></div>
+          <label><span data-t="minutes"></span><select id="minutes"></select></label>
+          <label><span data-t="increment"></span><select id="increment"></select></label>
+          <p id="warning" data-t="losesGame"></p>
+        </fieldset>
+        <label><span data-t="sound"></span><input id="sound" type="checkbox" role="switch" /></label>
+        <label><span data-t="language"></span><select id="language"><option value="sl">Slovenščina</option><option value="en">English</option></select></label>
+        <div class="actions"><button class="main" data-t="done"></button></div>
+      </form>
+    </dialog>
+    <dialog id="confirm">
+      <form method="dialog">
+        <p data-t="confirm"></p>
+        <div class="actions"><button value="" data-t="cancel"></button><button class="main" value="yes" data-t="newGame"></button></div>
+      </form>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

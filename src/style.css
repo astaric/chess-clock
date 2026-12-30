@@ -1,0 +1,103 @@
+:root {
+  --ground: #17191c;
+  --idle: #33383e;
+  --active: #f2b84b;
+  --low: #ff7a59;
+  --over: #c22f2f;
+  --ink: #17191c;
+  --text: #f4f2ee;
+  font: 17px/1.35 system-ui, sans-serif;
+  color: var(--text);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; }
+button, select, input { font: inherit; color: inherit; }
+button { border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+:focus-visible { outline: 3px solid #7cc4ff; outline-offset: -5px; }
+
+#clock {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--ground);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+.half {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  background: var(--idle);
+  color: var(--text);
+  touch-action: none;
+  container-type: size;
+}
+.half:last-child { padding-top: 0; padding-bottom: env(safe-area-inset-bottom); }
+.half.active { background: var(--active); color: var(--ink); }
+.half.active.low { background: var(--low); }
+.half.over { background: var(--over); color: #fff; }
+.paused .half.active { opacity: 0.6; }
+.face { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem; height: 100%; }
+/* The players sit on opposite sides of the phone. */
+.half:first-child .face { transform: rotate(180deg); }
+.time { font-size: min(33cqw, 55cqh); font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+/* 1:30:00 and 0:09.5 */
+.time.long { font-size: min(25cqw, 55cqh); }
+.note { min-height: 1.35em; font-size: 1.15rem; }
+
+#bar { display: flex; justify-content: space-evenly; align-items: center; padding: 8px; }
+#bar button { display: grid; place-items: center; width: 64px; height: 56px; border-radius: 16px; background: none; }
+#bar button:active { background: var(--idle); }
+#bar button:disabled { opacity: 0.3; }
+
+/* Lying sideways the phone stands beside the board, and both players read it from the same side. */
+@media (orientation: landscape) {
+  #clock { flex-direction: row; }
+  .half, .half:last-child { padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  .half:first-child { padding-left: env(safe-area-inset-left); }
+  .half:last-child { padding-right: env(safe-area-inset-right); }
+  .half:first-child .face { transform: none; }
+  #bar { flex-direction: column; }
+}
+
+#update {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 14px);
+  transform: translateX(-50%);
+  padding: 10px 18px;
+  border-radius: 99px;
+  background: var(--text);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+dialog {
+  width: min(92vw, 400px);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 20px;
+  border: 0;
+  border-radius: 20px;
+  background: #24282d;
+  color: var(--text);
+}
+dialog::backdrop { background: rgb(0 0 0 / 0.6); }
+dialog p { margin: 0 0 12px; }
+fieldset { margin: 0 0 8px; padding: 0; border: 0; }
+legend { padding: 0; margin-bottom: 10px; font-weight: 700; }
+#presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 8px; }
+#presets button { min-height: 48px; border-radius: 12px; background: #3a4047; font-variant-numeric: tabular-nums; }
+#presets button[aria-pressed='true'] { background: var(--active); color: var(--ink); font-weight: 700; }
+dialog label { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; }
+dialog select { min-height: 42px; padding: 0 10px; border: 0; border-radius: 10px; background: #3a4047; }
+#warning { font-size: 0.9rem; color: #f2b84b; }
+#sound { width: 26px; height: 26px; accent-color: var(--active); }
+.actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px; }
+.actions button { min-height: 48px; padding: 0 20px; border-radius: 12px; background: #3a4047; }
+.actions .main { background: var(--active); color: var(--ink); font-weight: 700; }
