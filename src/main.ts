@@ -65,8 +65,8 @@ function draw(): void {
   $('pause').setAttribute('aria-label', running ? t.pause : t.resume);
   $<HTMLButtonElement>('pause').disabled = !running && phase !== 'paused';
   $<HTMLButtonElement>('new').disabled = phase === 'ready';
-  // Never offered in the middle of a game.
-  $('update').hidden = !applyUpdate || (phase !== 'ready' && phase !== 'over');
+  // Not while the time runs. A paused game is kept over the reload.
+  $('update').hidden = !applyUpdate || running;
 }
 
 /** After every change of the state: keeps it, draws it and starts or stops the frames. */
@@ -129,7 +129,8 @@ function translate(): void {
   $('gear').setAttribute('aria-label', t.settings);
   $menu.setAttribute('aria-label', t.settings);
   $confirm.setAttribute('aria-label', t.newGame);
-  $('update').textContent = t.reload;
+  $('update-text').textContent = t.updateReady;
+  $('reload').textContent = t.reload;
 }
 
 // --- The two halves. They react when the finger lands, not when it lifts.
@@ -167,7 +168,7 @@ $('new').addEventListener('click', () => {
 $confirm.addEventListener('close', () => {
   if ($confirm.returnValue === 'yes') newGame();
 });
-$('update').addEventListener('click', () => applyUpdate?.());
+$('reload').addEventListener('click', () => applyUpdate?.());
 
 // --- Settings. A new time control takes effect when they close.
 let chosen = settings.control;

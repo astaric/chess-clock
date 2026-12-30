@@ -19,7 +19,8 @@ const en = {
   losesGame: 'A new time starts a new game.',
   cancel: 'Cancel',
   done: 'Done',
-  reload: 'New version: reload',
+  updateReady: 'New version available',
+  reload: 'Reload',
   half: ['Top player', 'Bottom player'],
 };
 
@@ -42,7 +43,8 @@ const sl: typeof en = {
   losesGame: 'Nov čas začne novo igro.',
   cancel: 'Prekliči',
   done: 'Končano',
-  reload: 'Nova različica: osveži',
+  updateReady: 'Na voljo je nova različica',
+  reload: 'Osveži',
   half: ['Zgornji igralec', 'Spodnji igralec'],
 };
 
